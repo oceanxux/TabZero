@@ -98,7 +98,7 @@ To solve repetitive wallpaper cycling and slow loading times, TabZero employs a 
 
 ```text
 TabZero/
-├── TabZero/                  # Production-ready Chrome Extension distribution (v4.3)
+├── TabZero/                  # Production-ready Chrome Extension distribution (v4.3.2)
 │   ├── manifest.json         # Extension Manifest V3 configuration
 │   ├── index.html            # New tab page entrypoint
 │   ├── assets/               # Production runtime (~590 KB total)
@@ -141,8 +141,7 @@ TabZero/
 #### Method 2: Packaged Extensions (CRX / ZIP)
 
 Pre-built standard packages are available in the repository root:
-- **`TabZero-v4.3.crx`** (~2.0 MB, drag and drop into browser)
-- **`TabZero-v4.3.zip`** (~2.0 MB, standard Chrome Web Store package)
+- **`TabZero-v4.3.2.zip`** (~899 KB, standard Chrome Web Store / Edge Add-ons package)
 
 ---
 
@@ -177,6 +176,18 @@ TabZero strictly adheres to client-side zero-knowledge encryption:
               ▼  (Encrypted HTTPS transmission)
 [ Your Private WebDAV Server (Nextcloud / Synology / NAS) ]
 ```
+
+---
+
+### 📝 Changelog
+
+#### v4.3.2
+- **Minimal Permissions & On-Demand Authorization**: Removed unused `storage` permission, narrowed `host_permissions` to `https://cn.bing.com/*`, and moved `<all_urls>` to `optional_host_permissions`. WebDAV requests per-origin access on demand, and bookmark title auto-fetching supports a one-time opt-in grant.
+- **UI & Visual Polish**:
+  - Fixed bookmark card top border clipping on hover lift.
+  - Refined light/dark frosted glass hierarchy across the settings drawer, modals, and color picker, unifying contrast and alignment for sliders, switches, inputs, buttons, and selects.
+  - Replaced mixed emojis on the Sync tab with crisp unified SVG line icons and clear primary/secondary button hierarchy.
+- **Offline Speed & Security**: Removed external Google Fonts dependency for instant offline loading; added `http:`/`https:` URL validation and `noopener,noreferrer` when opening bookmarks.
 
 ---
 

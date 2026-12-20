@@ -99,7 +99,7 @@ TabZero 针对传统浏览器扩展“壁纸频繁复现、加载慢或断网白
 ```text
 TabZero/
 ├── TabZero/                  # Chrome 扩展生产分发目录 (可直接加载或打包发布)
-│   ├── manifest.json         # Chrome 扩展核心清单文件 (Manifest V3, v4.3)
+│   ├── manifest.json         # Chrome 扩展核心清单文件 (Manifest V3, v4.3.2)
 │   ├── index.html            # 扩展新标签页挂载入口
 │   ├── assets/               # 生产核心运行时 (纯净体积仅 ~590KB)
 │   │   ├── main.js           # 业务逻辑 bundle (React 19 + 120张洗牌算法 + WebDAV AES-256)
@@ -147,8 +147,7 @@ TabZero/
 #### 方式二：使用官方打包扩展（CRX / ZIP）
 
 项目已在发布目录中为您预打包了两种标准扩展包：
-- **`TabZero-v4.3.crx`**（约 2.0 MB，支持拖入浏览器直接安装）
-- **`TabZero-v4.3.zip`**（约 2.0 MB，标准 Chrome Web Store / Edge 商店上架包）
+- **`TabZero-v4.3.2.zip`**（约 899 KB，标准 Chrome Web Store / Edge 商店上架包）
 
 #### 方式三：从源码二次构建
 
@@ -198,6 +197,18 @@ TabZero 秉持真正的「端到端隐私安全」，没有任何中心化收集
 ```
 
 > **注意**：即使服务器被第三方攻破或截获备份文件，在没有您本地应用密码的情况下，任何人都无法解密密文。
+
+---
+
+### 📝 更新日志
+
+#### v4.3.2
+- **权限最小化与按需授权**：移除未使用的 `storage` 权限，将 `host_permissions` 收窄为 `https://cn.bing.com/*`，`<all_urls>` 改为 `optional_host_permissions`；WebDAV 按服务器域名按需申请，新增书签自动抓取网页标题支持一次授权永久生效。
+- **界面与交互细节优化**：
+  - 修复书签卡片悬停上移时顶部圆角边框被容器裁切的问题。
+  - 重构设置面板与弹窗的浅色/深色毛玻璃层次，统一左侧选中态、主题色选中环、圆角按钮、滑块、开关、输入框与下拉框的对比度与对齐。
+  - 「同步」页全面移除杂乱 Emoji，替换为统一极简 SVG 线条图标，明确主/次按钮层级与加密状态徽章。
+- **离线加载与安全增强**：移除 Google Fonts 外链依赖以提升国内网络/离线打开速度；书签跳转增加 `http:`/`https:` 协议白名单校验与 `noopener,noreferrer` 防护。
 
 ---
 

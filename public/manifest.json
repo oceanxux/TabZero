@@ -1,13 +1,15 @@
 {
   "manifest_version": 3,
   "name": "__MSG_appName__",
-  "version": "4.3.1",
+  "version": "4.3.2",
   "description": "__MSG_appDesc__",
   "permissions": [
-    "favicon",
-    "storage"
+    "favicon"
   ],
   "host_permissions": [
+    "https://cn.bing.com/*"
+  ],
+  "optional_host_permissions": [
     "<all_urls>"
   ],
   "chrome_url_overrides": {
